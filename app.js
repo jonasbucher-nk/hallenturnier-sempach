@@ -17,7 +17,7 @@ const TEAMS = {A:["FC Sempach D9","Elitesoccer","FC Kickers Luzern Db","FC Köll
 const ALL_TEAMS = [...TEAMS.A, ...TEAMS.B];
 
 // Logos (Dateien in logos/). Ohne Logo: Kürzel auf Kachel.
-const LOGO = {"FC Sempach D9":"sempach","FC Sempach D7":"sempach","Hildisrieder SV":"hildisrieden","FC Südstern":"suedstern"};
+const LOGO = {"FC Sempach D9":"sempach","FC Sempach D7":"sempach","Hildisrieder SV":"hildisrieden","FC Südstern":"suedstern","Elitesoccer":"elitesoccer","FC Kickers Luzern Db":"kickers","FC Kickers Luzern Dc":"kickers","FC Kölliken":"koelliken","SC Zofingen Da":"zofingen","SC Zofingen Blau":"zofingen","FC Emmenbrücke":"emmenbruecke","FC Schötz":"schoetz"};
 const ABBR = {"Elitesoccer":"ES","FC Kickers Luzern Db":"KIC","FC Kickers Luzern Dc":"KIC","FC Kölliken":"FCK","SC Zofingen Da":"SCZ","SC Zofingen Blau":"SCZ","FC Emmenbrücke":"FCE","FC Schötz":"FCS"};
 
 const $ = id => document.getElementById(id);
