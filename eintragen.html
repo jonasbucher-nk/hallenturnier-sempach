@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <style>
 .top{background:var(--board)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
@@ -113,7 +113,7 @@
   </div>
 </main>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script>
 {
 let games = [], C, filter = 'open', pin = '', lastOk = null, failed = false, busy = false;
@@ -149,7 +149,7 @@ function card(g){
   const pen = ko && draw && g.t1 && g.t2 ? `<div class="penrow"><label for="pen${g.nr}">Unentschieden – Sieger nach Penalty:</label><select id="pen${g.nr}" data-a="pen"><option value="">bitte wählen</option>${[g.t1,g.t2].map(t => `<option ${norm(d.pen) === norm(t) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>` : '';
   const can = d.g1 !== null && d.g2 !== null && (!ko || !draw || d.pen);
   return `<article class="ed${g.live ? ' live' : ''}${g.done && !dirty ? ' done' : ''}${dirty ? ' dirty' : ''}" data-nr="${g.nr}">
-    <div class="hd"><b>Spiel ${g.nr}</b><span>${esc(label(g))}</span><label>Beginn <input type="time" value="${esc(g.time)}" data-a="time" id="time${g.nr}"></label><span>SR ${esc(g.sr)}</span>
+    <div class="hd"><b>Spiel ${g.nr}</b><span>${esc(label(g))}</span><label>Beginn <input type="time" value="${esc(g.time)}" data-a="time" id="time${g.nr}"></label>
       ${g.live ? '<span class="badge">LIVE</span>' : g.done ? '<span>✓ gespeichert</span>' : ''}${dirty ? '<span style="color:var(--brand-ink);font-weight:700">nicht gespeichert</span>' : ''}</div>
     <div class="pitch">${t(1)}${st(1)}<span class="colon">:</span>${st(2)}${t(2)}</div>
     ${pen}
