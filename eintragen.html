@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
 .top{background:var(--board)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
@@ -106,7 +106,7 @@
   </div>
 </main>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script>
 {
 let games = [], C, filter = 'open', pin = '', lastOk = null, failed = false, busy = false;
@@ -162,6 +162,7 @@ function render(force){
   $('demo').hidden = !DEMO;
   if (DEMO){ $('upd').textContent = 'Demo-Modus'; dot.className = 'dot'; }
   else if (failed){ $('upd').textContent = 'Keine Verbindung zum Sheet'; dot.className = 'dot off'; }
+  else if (!lastOk){ $('upd').textContent = 'lädt …'; dot.className = 'dot'; }
   else { $('upd').textContent = `verbunden · ${lastOk.toLocaleTimeString('de-CH')}`; dot.className = 'dot on'; }
   const list = byTime(games);
   const vis = list.filter(g => filter === 'all' || (filter === 'done' ? g.done && !draft[g.nr] : !g.done || draft[g.nr]));
