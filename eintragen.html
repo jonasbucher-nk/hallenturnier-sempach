@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 .top{background:var(--board)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
@@ -78,7 +78,12 @@
   </form>
 
   <div id="app" hidden>
-    <details class="more" style="margin-top:16px"><summary>Hinweis für Eltern · Zeitplan verschieben</summary>
+    <nav class="tabs">
+      <a href="#eintragen" data-v="eintragen">Eintragen</a>
+      <a href="#tabellen" data-v="tabellen">Tabellen</a>
+    </nav>
+    <section class="view" id="v-eintragen">
+    <details class="more" style="margin-top:6px"><summary>Hinweis für Eltern · Zeitplan verschieben</summary>
     <div class="tools">
       <div class="card">
         <p class="lbl">Hinweis oben auf der Eltern-Seite</p>
@@ -103,10 +108,12 @@
       </div>
     </div>
     <div class="list" id="list" style="margin:10px 0 40px"></div>
+    </section>
+    <section class="view" id="v-tabellen" style="margin-bottom:40px"></section>
   </div>
 </main>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script>
 {
 let games = [], C, filter = 'open', pin = '', lastOk = null, failed = false, busy = false;
@@ -155,6 +162,28 @@ function card(g){
     </div>
   </article>`;
 }
+function tables(){
+  const tbl = gr => { const t = C.T[gr];
+    return `<h2>Gruppe ${gr}</h2><table><thead><tr><th>#</th><th class="t">Mannschaft</th><th>Sp</th><th class="sm">S</th><th class="sm">U</th><th class="sm">N</th><th>Tore</th><th>+/−</th><th>Pkt</th></tr></thead><tbody>${
+      t.rows.map(r => `<tr class="${t.complete && r.rank <= 2 ? 'q' : ''}"><td>${r.rank}.</td><td class="t"><span>${badge(r.t)}${esc(r.t)}</span></td><td>${r.sp}</td><td class="sm">${r.s}</td><td class="sm">${r.u}</td><td class="sm">${r.n}</td><td>${r.gf}:${r.ga}</td><td>${r.d > 0 ? '+' : ''}${r.d}</td><td class="pk">${r.p}</td></tr>`).join('')
+    }</tbody></table><p class="note">${t.played} von ${t.total} Spielen gespielt${t.complete ? ' · Gruppe abgeschlossen' : ''}</p>`; };
+  const fin = byTime(games.filter(g => g.kind !== 'group')).map(g => {
+    const n = (t, raw) => t ? `<span>${badge(t)} ${esc(t)}</span>` : `<span class="ph">${esc(raw)}</span>`;
+    const sc = g.done ? `${g.g1}:${g.g2}` : g.live ? 'live' : esc(g.time);
+    const r = result(g), pen = g.done && g.g1 === g.g2 && r ? ` (${esc(r.w)} n.P.)` : '';
+    return `<tr><td class="t">${({HF1:'HF 1',HF2:'HF 2',P3:'Platz 3',F:'Final'})[g.kind] || esc(label(g))}</td><td class="t">${n(g.t1, g.raw1)}</td><td><b>${sc}</b></td><td class="t">${n(g.t2, g.raw2)}${pen}</td></tr>`; }).join('');
+  const amb = ['A','B'].filter(gr => C.T[gr].complete && [1,2].some(k => C.T[gr].rows.filter(r => r.rank === k).length !== 1));
+  return tbl('A') + tbl('B') +
+    (amb.length ? `<p class="note" style="color:var(--brand-ink);font-weight:700">Gruppe ${amb.join(' und ')}: Gleichstand auf Rang 1 oder 2 – Halbfinal-Team bitte im Google Sheet von Hand eintragen.</p>` : '') +
+    `<h2>Finalrunde</h2><table><tbody>${fin}</tbody></table>
+    <h2>Schlussrangliste</h2><ol class="rank">${C.final.map((t,i) => `<li><b>${i+1}.</b>${badge(t)}<span class="${t ? '' : 'ph'}">${t ? esc(t) : 'noch offen'}</span></li>`).join('')}</ol>`;
+}
+function view(){
+  const v = location.hash.slice(1) === 'tabellen' ? 'tabellen' : 'eintragen';
+  document.querySelectorAll('.view').forEach(e => e.classList.toggle('hide', e.id !== 'v-' + v));
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', view);
 function render(force){
   if (!force && document.activeElement && document.activeElement.closest && document.activeElement.closest('#list input, #list select, textarea')) return;
   C = compute(games);
@@ -168,6 +197,8 @@ function render(force){
   const vis = list.filter(g => filter === 'all' || (filter === 'done' ? g.done && !draft[g.nr] : !g.done || draft[g.nr]));
   const html = vis.length ? vis.map(card).join('') : '<p class="note">Keine Spiele in dieser Ansicht.</p>';
   if (html !== render.last){ $('list').innerHTML = html; render.last = html; }
+  const th = tables();
+  if (th !== render.tab){ $('v-tabellen').innerHTML = th; render.tab = th; }
   const sf = $('shfrom'), keep = sf.value, firstOpen = list.find(g => !g.done);
   const opts = list.filter(g => !g.done).map(g => `<option value="${g.nr}">${g.nr} · ${esc(g.time)}</option>`).join('');
   if (opts !== render.opts){ sf.innerHTML = opts; render.opts = opts; }
@@ -240,7 +271,7 @@ $('shift').onclick = () => {
 
 function logout(){ pin = ''; try { localStorage.removeItem('pin'); } catch(e) {} $('app').hidden = true; $('gate').hidden = false; }
 async function start(){
-  $('gate').hidden = true; $('app').hidden = false;
+  $('gate').hidden = true; $('app').hidden = false; view();
   await load();
   setInterval(() => { if (!document.hidden) load(); }, DEMO ? 5000 : 15000);
 }
