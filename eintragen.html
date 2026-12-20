@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultate eintragen – D-Junioren</title>
+<link rel="icon" href="logos/sempach.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<style>
+.top{background:var(--board)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.seg{display:flex;background:var(--dim-bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:40px;font:700 15px "Saira Condensed",sans-serif}
+.seg button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.btn{border:0;border-radius:11px;min-height:44px;padding:8px 16px;font:700 16px "Saira Condensed",sans-serif;background:var(--dim-bg);color:var(--ink)}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.live{background:var(--board);color:#fff}
+.btn.live[aria-pressed=true]{background:var(--brand)}
+.btn.warn{color:var(--brand-ink);background:none;text-decoration:underline;padding:8px 6px}
+.btn:disabled{opacity:.4;cursor:default}
+.ed{background:var(--surface);border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:12px;display:grid;gap:10px}
+.ed.live{box-shadow:0 0 0 2px var(--brand)}
+.ed.done{background:var(--dim-bg)}
+.ed.dirty{box-shadow:0 0 0 2px var(--gold)}
+.ed .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.ed .hd b{color:var(--ink);font:800 16px "Saira Condensed",sans-serif}
+.ed input[type=time]{font-size:16px;min-height:40px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--surface)}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:8px}
+.pitch .tm{display:flex;align-items:center;gap:8px;font:800 17px/1.1 "Saira Condensed",sans-serif}
+.pitch .tm.r{flex-direction:row-reverse;text-align:right}
+.step{display:grid;grid-template-columns:44px 52px 44px;align-items:center;background:var(--board);border-radius:12px;overflow:hidden}
+.step button{border:0;background:none;color:#fff;font:700 24px/1 Saira,sans-serif;min-height:52px}
+.step button:active{background:#000}
+.step output{text-align:center;color:#fff;font:900 30px/1 "Big Shoulders",sans-serif}
+.colon{font:900 26px "Big Shoulders",sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts .sp{flex:1}
+.penrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.penrow select{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--surface);padding:4px 8px;font-size:16px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 14px;border-radius:12px;background:var(--dim-bg);font:700 16px "Saira Condensed",sans-serif}
+.more[open] summary{margin-bottom:12px}
+.tools{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tools .card{margin:0}
+.tools textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:10px;padding:8px;font-size:16px;background:var(--surface);resize:vertical}
+.tools .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools select,.tools input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;font-size:16px;background:var(--surface)}
+.toast{width:max-content;max-width:90vw;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--board);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:20}
+.toast.err{background:var(--brand)}
+.gate{max-width:380px;margin:40px auto;display:grid;gap:12px}
+.gate input{min-height:52px;font-size:22px;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--surface);letter-spacing:.3em}
+@media(max-width:560px){.pitch{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"a s1" "b s2"}.pitch .t1{grid-area:a}.pitch .s1{grid-area:s1}.pitch .tm.t2{grid-area:b;flex-direction:row;text-align:left}.pitch .s2{grid-area:s2}.pitch .colon{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="logos/sempach.png" alt="FC Sempach">
+    <div>
+      <p class="kick">Hallenturnier FC Sempach · nur für Helfer</p>
+      <h1>Resultate eintragen</h1>
+      <p class="status"><span class="dot" id="dot"></span><span id="upd">Lädt …</span> · <a href="./" target="_blank" rel="noopener" style="color:#fff">Eltern-Ansicht öffnen</a></p>
+    </div>
+  </div>
+</header>
+<div class="demo" id="demo" hidden><div class="wrap">Demo-Modus: Eingaben bleiben nur in diesem Browser. Öffne die <a href="./" target="_blank" rel="noopener">Eltern-Ansicht</a> daneben – sie zeigt deine Eingaben sofort.</div></div>
+
+<main class="wrap">
+  <form class="gate" id="gate" hidden>
+    <h2 style="margin:0;font-size:30px">PIN eingeben</h2>
+    <p style="margin:0">Den PIN bekommst du von der Turnierleitung.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">
+    <button class="btn pri" type="submit">Weiter</button>
+    <p class="note" id="gatemsg"></p>
+  </form>
+
+  <div id="app" hidden>
+    <details class="more" style="margin-top:16px"><summary>Hinweis für Eltern · Zeitplan verschieben</summary>
+    <div class="tools">
+      <div class="card">
+        <p class="lbl">Hinweis oben auf der Eltern-Seite</p>
+        <textarea id="infotxt" placeholder="z.B. Wir sind 5 Minuten im Verzug."></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn pri" id="infosave" type="button">Hinweis speichern</button><button class="btn" id="infoclear" type="button">Entfernen</button></div>
+      </div>
+      <div class="card">
+        <p class="lbl">Zeitplan verschieben</p>
+        <div class="row">
+          <label for="shfrom">Ab Spiel</label><select id="shfrom"></select>
+          <select id="shmin" aria-label="Minuten"><option value="1">+1 Min.</option><option value="2">+2 Min.</option><option value="5" selected>+5 Min.</option><option value="10">+10 Min.</option><option value="-1">−1 Min.</option><option value="-5">−5 Min.</option></select>
+          <button class="btn pri" id="shift" type="button">Verschieben</button>
+        </div>
+        <p class="note">Verschiebt dieses und alle folgenden Spiele, die noch nicht gespielt sind.</p>
+      </div>
+    </div></details>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Filter">
+        <button type="button" data-f="open" aria-pressed="true">Offen</button>
+        <button type="button" data-f="all" aria-pressed="false">Alle</button>
+        <button type="button" data-f="done" aria-pressed="false">Gespielt</button>
+      </div>
+    </div>
+    <div class="list" id="list" style="margin:10px 0 40px"></div>
+  </div>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js?v=4"></script>
+<script>
+{
+let games = [], C, filter = 'open', pin = '', lastOk = null, failed = false, busy = false;
+const draft = {};       // nr -> {g1, g2, pen}
+const armed = new Set(); // Spiele, bei denen "Zurücksetzen" bestätigt werden muss
+try { pin = localStorage.getItem('pin') || ''; } catch(e) {}
+
+function toast(msg, err){
+  const t = $('toast'); t.textContent = msg; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, err ? 5000 : 2200);
+}
+async function send(payload, okMsg){
+  busy = true;
+  try {
+    const r = await saveData(payload, pin);
+    if (!r || !r.ok){
+      if (r && r.error === 'pin'){ toast('PIN falsch – bitte neu eingeben', true); logout(); return false; }
+      toast('Nicht gespeichert: ' + ((r && r.error) || 'unbekannter Fehler'), true); return false;
+    }
+    toast(okMsg || 'Gespeichert ✓');
+    return true;
+  } catch(e){ toast('Keine Verbindung – nicht gespeichert. Nochmals versuchen.', true); return false; }
+  finally { busy = false; setTimeout(load, DEMO ? 0 : 1500); }
+}
+function cur(g){ const d = draft[g.nr]; return d ? d : {g1:g.g1, g2:g.g2, pen:g.pen}; }
+
+function card(g){
+  const d = cur(g), dirty = !!draft[g.nr];
+  const t = n => { const name = n === 1 ? g.t1 : g.t2, raw = n === 1 ? g.raw1 : g.raw2;
+    return `<div class="tm t${n}${n === 2 ? ' r' : ''}">${badge(name)}<span class="${name ? '' : 'ph'}">${esc(name || raw)}</span></div>`; };
+  const st = n => `<div class="step s${n}"><button type="button" data-a="dec" data-s="${n}" aria-label="Tor weniger ${esc(n === 1 ? g.t1 || g.raw1 : g.t2 || g.raw2)}">−</button><output>${d['g'+n] ?? '–'}</output><button type="button" data-a="inc" data-s="${n}" aria-label="Tor mehr ${esc(n === 1 ? g.t1 || g.raw1 : g.t2 || g.raw2)}">+</button></div>`;
+  const ko = g.kind !== 'group', draw = d.g1 !== null && d.g1 === d.g2;
+  const pen = ko && draw && g.t1 && g.t2 ? `<div class="penrow"><label for="pen${g.nr}">Unentschieden – Sieger nach Penalty:</label><select id="pen${g.nr}" data-a="pen"><option value="">bitte wählen</option>${[g.t1,g.t2].map(t => `<option ${norm(d.pen) === norm(t) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>` : '';
+  const can = d.g1 !== null && d.g2 !== null && (!ko || !draw || d.pen);
+  return `<article class="ed${g.live ? ' live' : ''}${g.done && !dirty ? ' done' : ''}${dirty ? ' dirty' : ''}" data-nr="${g.nr}">
+    <div class="hd"><b>Spiel ${g.nr}</b><span>${esc(label(g))}</span><label>Beginn <input type="time" value="${esc(g.time)}" data-a="time" id="time${g.nr}"></label><span>SR ${esc(g.sr)}</span>
+      ${g.live ? '<span class="badge">LIVE</span>' : g.done ? '<span>✓ gespeichert</span>' : ''}${dirty ? '<span style="color:var(--brand-ink);font-weight:700">nicht gespeichert</span>' : ''}</div>
+    <div class="pitch">${t(1)}${st(1)}<span class="colon">:</span>${st(2)}${t(2)}</div>
+    ${pen}
+    <div class="acts">
+      <button type="button" class="btn live" data-a="live" aria-pressed="${g.live}">${g.live ? 'Live beenden' : 'Spiel läuft'}</button>
+      <span class="sp"></span>
+      ${g.done || g.live || dirty ? `<button type="button" class="btn warn" data-a="clear">${armed.has(g.nr) ? 'Wirklich löschen?' : 'Zurücksetzen'}</button>` : ''}
+      ${g.live ? `<button type="button" class="btn" data-a="interim" ${dirty ? '' : 'disabled'}>Zwischenstand senden</button>` : ''}
+      <button type="button" class="btn pri" data-a="save" ${can ? '' : 'disabled'}>${g.done && !dirty ? 'Gespeichert' : g.live ? 'Schlussresultat speichern' : 'Resultat speichern'}</button>
+    </div>
+  </article>`;
+}
+function render(force){
+  if (!force && document.activeElement && document.activeElement.closest && document.activeElement.closest('#list input, #list select, textarea')) return;
+  C = compute(games);
+  const dot = $('dot');
+  $('demo').hidden = !DEMO;
+  if (DEMO){ $('upd').textContent = 'Demo-Modus'; dot.className = 'dot'; }
+  else if (failed){ $('upd').textContent = 'Keine Verbindung zum Sheet'; dot.className = 'dot off'; }
+  else { $('upd').textContent = `verbunden · ${lastOk.toLocaleTimeString('de-CH')}`; dot.className = 'dot on'; }
+  const list = byTime(games);
+  const vis = list.filter(g => filter === 'all' || (filter === 'done' ? g.done && !draft[g.nr] : !g.done || draft[g.nr]));
+  const html = vis.length ? vis.map(card).join('') : '<p class="note">Keine Spiele in dieser Ansicht.</p>';
+  if (html !== render.last){ $('list').innerHTML = html; render.last = html; }
+  const sf = $('shfrom'), keep = sf.value, firstOpen = list.find(g => !g.done);
+  const opts = list.filter(g => !g.done).map(g => `<option value="${g.nr}">${g.nr} · ${esc(g.time)}</option>`).join('');
+  if (opts !== render.opts){ sf.innerHTML = opts; render.opts = opts; }
+  if (keep && [...sf.options].some(o => o.value === keep)) sf.value = keep; else if (firstOpen) sf.value = firstOpen.nr;
+}
+async function load(){
+  if (busy) return;
+  try { const d = await fetchData(); games = d.games; if (document.activeElement !== $('infotxt')) $('infotxt').value = d.info; lastOk = new Date(); failed = false; }
+  catch(e){ failed = true; if (!games.length) games = BASE.map(r => mk({nr:r[0],phase:r[1],time:r[2],t1:r[3],t2:r[4],sr:r[5]})); }
+  render();
+}
+
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const el = b.closest('.ed'), nr = +el.dataset.nr, g = games.find(x => x.nr === nr), a = b.dataset.a;
+  if (a !== 'clear') armed.delete(nr);
+  if (a === 'inc' || a === 'dec'){
+    const d = draft[nr] ??= {...cur(g)};
+    if (d.g1 === null) d.g1 = 0; if (d.g2 === null) d.g2 = 0;
+    const k = 'g' + b.dataset.s; d[k] = Math.max(0, d[k] + (a === 'inc' ? 1 : -1));
+    render(true); return;
+  }
+  if (a === 'save'){
+    const d = cur(g);
+    if (await send({action:'games', updates:[{nr, g1:d.g1, g2:d.g2, status:'', pen: d.g1 === d.g2 ? (d.pen || '') : ''}]}, `Spiel ${nr}: ${d.g1}:${d.g2} gespeichert ✓`)) delete draft[nr];
+    return;
+  }
+  if (a === 'interim'){
+    const d = cur(g);
+    if (await send({action:'games', updates:[{nr, g1:d.g1, g2:d.g2, status:'läuft'}]}, `Zwischenstand ${d.g1}:${d.g2} gesendet`)) delete draft[nr];
+    return;
+  }
+  if (a === 'live'){
+    const d = cur(g), on = !g.live;
+    const u = {nr, status: on ? 'läuft' : ''};
+    if (on){ u.g1 = d.g1 ?? 0; u.g2 = d.g2 ?? 0; } // Zwischenstand zeigen
+    if (await send({action:'games', updates:[u]}, on ? `Spiel ${nr} läuft – Eltern sehen LIVE` : `Spiel ${nr}: Live beendet`)) delete draft[nr];
+    return;
+  }
+  if (a === 'clear'){
+    if (!armed.has(nr)){ armed.add(nr); render(true); return; }
+    armed.delete(nr);
+    if (draft[nr] && !g.done && !g.live){ delete draft[nr]; render(true); return; }
+    if (await send({action:'games', updates:[{nr, g1:'', g2:'', status:'', pen:''}]}, `Spiel ${nr} zurückgesetzt`)) delete draft[nr];
+  }
+});
+$('list').addEventListener('change', async e => {
+  const el = e.target.closest('.ed'); if (!el) return;
+  const nr = +el.dataset.nr, g = games.find(x => x.nr === nr);
+  if (e.target.dataset.a === 'time' && hhmm(e.target.value)){
+    await send({action:'games', updates:[{nr, time: hhmm(e.target.value)}]}, `Spiel ${nr}: neue Zeit ${hhmm(e.target.value)} Uhr`);
+    e.target.blur();
+  }
+  if (e.target.dataset.a === 'pen'){ (draft[nr] ??= {...cur(g)}).pen = e.target.value; e.target.blur(); render(true); }
+});
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render(true);
+});
+$('infosave').onclick = () => send({action:'info', text: $('infotxt').value.trim()}, 'Hinweis gespeichert ✓');
+$('infoclear').onclick = () => { $('infotxt').value = ''; send({action:'info', text:''}, 'Hinweis entfernt'); };
+$('shift').onclick = () => {
+  const from = +$('shfrom').value, m = +$('shmin').value, start = games.find(g => g.nr === from);
+  if (!start) return;
+  const ups = games.filter(g => !g.done && toMin(g.time) >= toMin(start.time)).map(g => ({nr:g.nr, time: fromMin(toMin(g.time) + m)}));
+  send({action:'games', updates: ups}, `${ups.length} Spiele um ${m > 0 ? '+' : ''}${m} Min. verschoben ✓`);
+};
+
+function logout(){ pin = ''; try { localStorage.removeItem('pin'); } catch(e) {} $('app').hidden = true; $('gate').hidden = false; }
+async function start(){
+  $('gate').hidden = true; $('app').hidden = false;
+  await load();
+  setInterval(() => { if (!document.hidden) load(); }, DEMO ? 5000 : 15000);
+}
+$('gate').addEventListener('submit', async e => {
+  e.preventDefault();
+  pin = $('pin').value.trim(); $('gatemsg').textContent = 'Prüfe …';
+  try {
+    const r = await saveData({action:'check'}, pin);
+    if (r && r.ok){ try { localStorage.setItem('pin', pin); } catch(err) {} $('pin').value = ''; start(); }
+    else $('gatemsg').textContent = 'PIN falsch.';
+  } catch(err){ $('gatemsg').textContent = 'Keine Verbindung.'; }
+});
+if (DEMO || pin) start(); else { $('gate').hidden = false; }
+}
+</script>
+</body>
+</html>
