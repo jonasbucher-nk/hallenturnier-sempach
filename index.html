@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hallenturnier FC Sempach – D-Junioren live</title>
+<meta name="description" content="Live-Spielplan, Resultate und Tabellen der D-Junioren am 10. Hallenturnier des FC Sempach in Neuenkirch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ef,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#161616,#f2f0ed);--mute:light-dark(#6b6762,#a29d97);--line:light-dark(#e4e0db,#2e2e2e);--red:#c8102e;--redink:light-dark(#b00e28,#ff6b7f);--mine:light-dark(#fff1c2,#3a3110);--minebar:#f2b705;--win:light-dark(#0b6b3a,#5fd598)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{background:var(--red);color:#fff;padding:22px 0 18px}
+.kick{margin:0;font-weight:600;opacity:.9}
+h1{margin:2px 0 4px;font-size:clamp(38px,9vw,56px);line-height:1;font-weight:800}
+.meta{margin:0;opacity:.92;font-size:15px}
+.live{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
+.dot.on{animation:p 1.6s infinite}.dot.off{background:#ffb3bf}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dot.on,.badge{animation:none!important}}
+.info{background:#f2b705;color:#1a1400;font-weight:600;padding:12px 0}
+.info p{margin:0}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 10px}
+.pick label{font-weight:700}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:420px}
+select:focus-visible,a:focus-visible{outline:3px solid var(--minebar);outline-offset:2px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 0 var(--line)}
+.card h2{margin:0 0 8px;font-size:22px;line-height:1.1}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 4px}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;vertical-align:2px;animation:p 1.6s infinite}
+.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:8px}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;padding:10px 6px;border-radius:10px;background:var(--card);min-height:44px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.view h2{font-size:26px;margin:18px 0 6px}
+.list{background:var(--card);border-radius:14px;overflow:hidden}
+.g{display:grid;grid-template-columns:3.4rem minmax(0,1fr) 4.2rem minmax(0,1fr);align-items:center;gap:4px 8px;padding:10px 12px;border-top:1px solid var(--line)}
+.g:first-child{border-top:0}
+.g .tm{font:700 18px/1 "Barlow Condensed",sans-serif}
+.g .tm small{display:block;font:600 12px Barlow,sans-serif;color:var(--mute);margin-top:3px}
+.g .a{text-align:right}
+.g .sc{text-align:center;font:800 22px/1 "Barlow Condensed",sans-serif;background:var(--bg);border-radius:8px;padding:6px 0}
+.g .sc.open{color:var(--mute);font-weight:600;font-size:16px}
+.g .x{grid-column:2/-1;font-size:13px;color:var(--mute);text-align:center}
+.g .w{font-weight:700;color:var(--win)}
+.g .ph{font-style:italic;color:var(--mute)}
+.g.mine{background:var(--mine);box-shadow:inset 4px 0 0 var(--minebar)}
+.g.live .sc{background:var(--red);color:#fff}
+.g.past .tm{color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:center;border-top:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);border-top:0}
+td.t,th.t{text-align:left}
+td.t{font-weight:600}
+td.pk{font-weight:800}
+tr.mine td{background:var(--mine)}
+tr.q td:first-child{box-shadow:inset 4px 0 0 var(--win)}
+.note{font-size:14px;color:var(--mute);margin:6px 2px}
+.rank{list-style:none;padding:0;margin:0}
+.rank li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+.rank li:first-child{border-top:0}
+.rank b{font:800 26px/1 "Barlow Condensed",sans-serif;width:1.4em;color:var(--redink)}
+.hide{display:none}
+footer{margin:30px 0 40px;font-size:14px;color:var(--mute)}
+@media(max-width:520px){.g{grid-template-columns:3rem minmax(0,1fr) 3.6rem minmax(0,1fr);padding:10px 8px;font-size:15px}th,td{padding:8px 3px;font-size:14px}.sm{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kick">10. Hallenturnier FC Sempach</p>
+    <h1>D-Junioren live</h1>
+    <p class="meta">Sonntag, 20. Dezember 2026 · Dreifachsporthalle Grünau, Neuenkirch</p>
+    <p class="live"><span class="dot" id="dot"></span><span id="upd">Spielplan wird geladen …</span></p>
+  </div>
+</header>
+<div class="info" id="info" hidden><div class="wrap"><p id="infotext"></p></div></div>
+<main class="wrap">
+  <div class="pick">
+    <label for="team">Meine Mannschaft</label>
+    <select id="team"><option value="">Alle Mannschaften</option></select>
+  </div>
+  <section id="now"></section>
+  <section id="mine"></section>
+  <nav class="tabs">
+    <a href="#spielplan" data-v="spielplan">Spielplan</a>
+    <a href="#tabellen" data-v="tabellen">Tabellen</a>
+    <a href="#finalrunde" data-v="finalrunde">Finalrunde</a>
+  </nav>
+  <section class="view" id="v-spielplan"></section>
+  <section class="view" id="v-tabellen"></section>
+  <section class="view" id="v-finalrunde"></section>
+  <footer>
+    Spielzeit 10 Min., Pause 1 Min. · 3 Punkte für einen Sieg, 1 Punkt für ein Remis.<br>
+    Bei Punktgleichheit entscheiden: 1. Direktbegegnung, 2. Tordifferenz, 3. geschossene Tore.<br>
+    Die Seite aktualisiert sich automatisch.
+  </footer>
+</main>
+<script>
+{
+// ===== Einstellungen =====
+// ID des Google Sheets (aus dem Link docs.google.com/spreadsheets/d/<ID>/edit)
+const SHEET_ID = '';
+const POLL_MS = 20000;
+
+// Fallback, solange das Sheet nicht erreichbar ist: [Nr, Phase, Beginn, Team 1, Team 2, SR]
+const BASE = [[1,"Gruppe A","12:45","FC Sempach D9","Elitesoccer","Finn"],[2,"Gruppe A","12:56","FC Kickers Luzern Db","FC Kölliken","Finn"],[3,"Gruppe A","13:07","FC Südstern","SC Zofingen Da","Cipo"],[4,"Gruppe B","13:18","FC Sempach D7","Hildisrieder SV","Cipo"],[5,"Gruppe B","13:29","FC Emmenbrücke","FC Schötz","Dario"],[6,"Gruppe B","13:40","SC Zofingen Blau","FC Kickers Luzern Dc","Dario"],[7,"Gruppe A","13:51","SC Zofingen Da","FC Sempach D9","Finn"],[8,"Gruppe A","14:02","Elitesoccer","FC Kickers Luzern Db","Finn"],[9,"Gruppe A","14:13","FC Kölliken","FC Südstern","Cipo"],[10,"Gruppe B","14:24","FC Kickers Luzern Dc","FC Sempach D7","Cipo"],[11,"Gruppe B","14:35","Hildisrieder SV","FC Emmenbrücke","Dario"],[12,"Gruppe B","14:46","FC Schötz","SC Zofingen Blau","Dario"],[13,"Gruppe A","14:57","FC Kölliken","SC Zofingen Da","Finn"],[14,"Gruppe A","15:08","FC Kickers Luzern Db","FC Sempach D9","Finn"],[15,"Gruppe A","15:19","FC Südstern","Elitesoccer","Cipo"],[16,"Gruppe B","15:30","FC Schötz","FC Kickers Luzern Dc","Cipo"],[17,"Gruppe B","15:41","FC Emmenbrücke","FC Sempach D7","Dario"],[18,"Gruppe B","15:52","SC Zofingen Blau","Hildisrieder SV","Dario"],[19,"Gruppe A","16:03","Elitesoccer","SC Zofingen Da","Finn"],[20,"Gruppe A","16:14","FC Sempach D9","FC Kölliken","Finn"],[21,"Gruppe A","16:25","FC Kickers Luzern Db","FC Südstern","Cipo"],[22,"Gruppe B","16:36","Hildisrieder SV","FC Kickers Luzern Dc","Cipo"],[23,"Gruppe B","16:47","FC Sempach D7","FC Schötz","Dario"],[24,"Gruppe B","16:58","FC Emmenbrücke","SC Zofingen Blau","Dario"],[25,"Gruppe A","17:09","SC Zofingen Da","FC Kickers Luzern Db","Finn"],[26,"Gruppe A","17:20","FC Kölliken","Elitesoccer","Finn"],[27,"Gruppe A","17:31","FC Südstern","FC Sempach D9","Cipo"],[28,"Gruppe B","17:42","FC Kickers Luzern Dc","FC Emmenbrücke","Cipo"],[29,"Gruppe B","17:53","FC Schötz","Hildisrieder SV","Dario"],[30,"Gruppe B","18:04","SC Zofingen Blau","FC Sempach D7","Dario"],[31,"Halbfinal 1","18:20","1. Gruppe A","2. Gruppe B","Cipo"],[32,"Halbfinal 2","18:31","1. Gruppe B","2. Gruppe A","Dario"],[33,"Platz 3","18:42","Verlierer HF 1","Verlierer HF 2","Cipo"],[34,"Final","18:53","Sieger HF 1","Sieger HF 2","Dario"]];
+const TEAMS = {A:["FC Sempach D9","Elitesoccer","FC Kickers Luzern Db","FC Kölliken","SC Zofingen Da","FC Südstern"],B:["FC Sempach D7","Hildisrieder SV","FC Emmenbrücke","FC Schötz","FC Kickers Luzern Dc","SC Zofingen Blau"]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g,' ');
+const baseTime = Object.fromEntries(BASE.map(r => [r[0], r[2]]));
+
+let games = BASE.map(r => mk({nr:r[0],phase:r[1],time:r[2],t1:r[3],t2:r[4],sr:r[5]}));
+let info = '', lastOk = null, failed = false, sel = '';
+try { sel = localStorage.getItem('team') || ''; } catch(e) {}
+
+function goals(v){ const m = String(v ?? '').trim().match(/^\d+/); return m ? +m[0] : null; }
+function hhmm(v){ const m = String(v ?? '').match(/(\d{1,2})[:.](\d{2})/); return m ? m[1].padStart(2,'0')+':'+m[2] : null; }
+function mk(o){
+  const ph = norm(o.phase); let kind = 'group', group = null, m;
+  if (m = ph.match(/gruppe\s*([ab])/)) group = m[1].toUpperCase();
+  else if (/halb|hf/.test(ph)) kind = /2/.test(ph) ? 'HF2' : 'HF1';
+  else if (/platz\s*3|klein/.test(ph)) kind = 'P3';
+  else if (/final/.test(ph)) kind = 'F';
+  const g1 = goals(o.g1), g2 = goals(o.g2), live = /l(ä|ae|a)uft|live/i.test(o.status || '');
+  return {nr:+o.nr, phase:String(o.phase).trim(), kind, group, time: hhmm(o.time) || baseTime[+o.nr] || '', raw1:String(o.t1||'').trim(), raw2:String(o.t2||'').trim(), g1, g2, sr:String(o.sr||'').trim(), pen:String(o.pen||'').trim(), live, done: g1 !== null && g2 !== null && !live};
+}
+
+// ===== CSV laden =====
+function csv(text){
+  const rows = [[]]; let f = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ rows.at(-1).push(f); f = ''; }
+    else if (c === '\n'){ rows.at(-1).push(f); f = ''; rows.push([]); }
+    else if (c !== '\r') f += c;
+  }
+  rows.at(-1).push(f);
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+async function sheet(name){
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&_=${Date.now()}`;
+  const r = await fetch(url, {cache:'no-store'});
+  if (!r.ok) throw new Error(r.status);
+  return csv(await r.text());
+}
+async function load(){
+  if (!SHEET_ID){ render(); return; }
+  try {
+    const rows = await sheet('Spielplan');
+    const h = rows[0].map(norm), ix = k => h.indexOf(k);
+    const need = ['nr','phase','beginn','team 1','tore 1','tore 2','team 2'];
+    if (need.some(k => ix(k) < 0)) throw new Error('Spalten');
+    const col = (r,k) => ix(k) < 0 ? '' : r[ix(k)];
+    const next = rows.slice(1).filter(r => goals(col(r,'nr')) !== null).map(r => mk({nr:goals(col(r,'nr')),phase:col(r,'phase'),time:col(r,'beginn'),t1:col(r,'team 1'),g1:col(r,'tore 1'),g2:col(r,'tore 2'),t2:col(r,'team 2'),sr:col(r,'sr'),status:col(r,'status'),pen:col(r,'sieger bei remis')}));
+    if (next.length) games = next;
+    try { const ir = await sheet('Info'); const k = ir[0].map(norm).indexOf('hinweis'); info = k >= 0 && ir[1] ? (ir[1][k] || '').trim() : ''; } catch(e) {}
+    lastOk = new Date(); failed = false;
+  } catch(e){ failed = true; }
+  render();
+}
+
+// ===== Tabellen & Finalrunde =====
+function table(gr){
+  const gs = games.filter(g => g.group === gr), names = [...TEAMS[gr]];
+  gs.forEach(g => [g.raw1,g.raw2].forEach(t => { if (t && !names.includes(t)) names.push(t); }));
+  const s = Object.fromEntries(names.map(t => [t,{t,sp:0,s:0,u:0,n:0,gf:0,ga:0,p:0,dir:0}]));
+  const played = gs.filter(g => g.done && s[g.raw1] && s[g.raw2]);
+  for (const g of played){
+    const a = s[g.raw1], b = s[g.raw2];
+    a.sp++; b.sp++; a.gf += g.g1; a.ga += g.g2; b.gf += g.g2; b.ga += g.g1;
+    if (g.g1 > g.g2){ a.s++; b.n++; a.p += 3; } else if (g.g1 < g.g2){ b.s++; a.n++; b.p += 3; } else { a.u++; b.u++; a.p++; b.p++; }
+  }
+  const rows = Object.values(s); rows.forEach(r => r.d = r.gf - r.ga);
+  const byP = {}; rows.forEach(r => (byP[r.p] ??= []).push(r));
+  for (const grp of Object.values(byP)) if (grp.length > 1){
+    const set = new Set(grp.map(r => r.t));
+    for (const g of played) if (set.has(g.raw1) && set.has(g.raw2)){
+      const a = s[g.raw1], b = s[g.raw2];
+      if (g.g1 > g.g2) a.dir += 3; else if (g.g1 < g.g2) b.dir += 3; else { a.dir++; b.dir++; }
+    }
+  }
+  const key = r => [r.p, r.dir, r.d, r.gf];
+  rows.sort((x,y) => { const a = key(x), b = key(y); for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return b[i]-a[i]; return names.indexOf(x.t)-names.indexOf(y.t); });
+  rows.forEach((r,i) => { const p = rows[i-1]; r.rank = p && key(p).every((v,j) => v === key(r)[j]) ? p.rank : i+1; });
+  return {rows, played:played.length, total:gs.length, complete: gs.length > 0 && played.length === gs.length};
+}
+function result(g){
+  if (!g || !g.done || !g.t1 || !g.t2) return null;
+  let w = null;
+  if (g.g1 > g.g2) w = 1; else if (g.g1 < g.g2) w = 2;
+  else { const p = norm(g.pen); if (p === norm(g.t1) || /^(team\s*)?1$/.test(p)) w = 1; else if (p === norm(g.t2) || /^(team\s*)?2$/.test(p)) w = 2; }
+  if (!w) return null;
+  return {w: w === 1 ? g.t1 : g.t2, l: w === 1 ? g.t2 : g.t1, n: w};
+}
+let T = {}, byKind = {};
+function resolve(name){
+  let m = name.match(/^([12])\.\s*(?:gruppe|gr\.?)\s*([ab])$/i);
+  if (m){ const t = T[m[2].toUpperCase()]; if (!t.complete) return null; const c = t.rows.filter(r => r.rank === +m[1]); return c.length === 1 ? c[0].t : null; }
+  m = name.match(/^(sieger|verlierer)\s*(?:hf|halbfinal)\s*([12])$/i);
+  if (m){ const r = result(byKind['HF'+m[2]]); return r ? (/^s/i.test(m[1]) ? r.w : r.l) : null; }
+  return name || null;
+}
+function compute(){
+  T = {A: table('A'), B: table('B')};
+  byKind = {}; games.forEach(g => { if (g.kind !== 'group') byKind[g.kind] = g; });
+  games.forEach(g => { if (g.kind === 'group'){ g.t1 = g.raw1; g.t2 = g.raw2; } });
+  for (const k of ['HF1','HF2','P3','F']){ const g = byKind[k]; if (g){ g.t1 = resolve(g.raw1); g.t2 = resolve(g.raw2); } }
+  games.forEach(g => { if (g.kind !== 'group' && g.kind !== 'HF1' && g.kind !== 'HF2' && g.kind !== 'P3' && g.kind !== 'F'){ g.t1 = g.raw1; g.t2 = g.raw2; } });
+}
+
+// ===== Darstellung =====
+const nowMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const toMin = t => { const m = String(t).match(/(\d+):(\d+)/); return m ? +m[1]*60 + +m[2] : 0; };
+const label = g => g.group ? 'Gr. ' + g.group : ({HF1:'HF 1',HF2:'HF 2',P3:'Platz 3',F:'Final'}[g.kind] || g.phase);
+function side(g, n){
+  const t = n === 1 ? g.t1 : g.t2, raw = n === 1 ? g.raw1 : g.raw2, r = result(g);
+  if (!t) return `<span class="ph">${esc(raw)}</span>`;
+  return `<span class="${r && r.n === n ? 'w' : ''}">${esc(t)}</span>`;
+}
+function row(g){
+  const mine = sel && (g.t1 === sel || g.t2 === sel);
+  const sc = g.done ? `${g.g1} : ${g.g2}` : g.live ? (g.g1 !== null && g.g2 !== null ? `${g.g1} : ${g.g2}` : 'live') : '–';
+  const r = result(g), pen = g.done && g.g1 === g.g2 && r && g.kind !== 'group' ? ` · ${esc(r.w)} gewinnt nach Penalty` : '';
+  return `<div class="g${mine?' mine':''}${g.live?' live':''}${g.done?' past':''}">
+    <div class="tm">${esc(g.time)}<small>${esc(label(g))}</small></div>
+    <div class="a">${side(g,1)}</div>
+    <div class="sc${g.done||g.live?'':' open'}">${sc}</div>
+    <div class="b">${side(g,2)}</div>
+    <div class="x">${g.live?'<span class="badge">LIVE</span> ':''}Spiel ${g.nr}${g.sr?' · SR '+esc(g.sr):''}${pen}</div>
+  </div>`;
+}
+function tableHtml(gr){
+  const t = T[gr];
+  return `<h2>Gruppe ${gr}</h2><table><thead><tr><th>#</th><th class="t">Mannschaft</th><th>Sp</th><th class="sm">S</th><th class="sm">U</th><th class="sm">N</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead><tbody>${
+    t.rows.map(r => `<tr class="${r.t===sel?'mine ':''}${t.complete&&r.rank<=2?'q':''}"><td>${r.rank}.</td><td class="t">${esc(r.t)}</td><td>${r.sp}</td><td class="sm">${r.s}</td><td class="sm">${r.u}</td><td class="sm">${r.n}</td><td>${r.gf}:${r.ga}</td><td>${r.d>0?'+':''}${r.d}</td><td class="pk">${r.p}</td></tr>`).join('')
+  }</tbody></table><p class="note">${t.played} von ${t.total} Spielen gespielt${t.complete?' · Gruppe abgeschlossen, Rang 1 und 2 im Halbfinal':' · Zwischenstand'}</p>`;
+}
+function render(){
+  compute();
+  const list = [...games].sort((a,b) => toMin(a.time) - toMin(b.time) || a.nr - b.nr);
+  // Status oben
+  const dot = $('dot');
+  if (!SHEET_ID){ $('upd').textContent = 'Spielplan (Resultate folgen)'; dot.className = 'dot'; }
+  else if (failed){ $('upd').textContent = lastOk ? `Keine Verbindung – Stand ${lastOk.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})} Uhr` : 'Keine Verbindung – Spielplan ohne Resultate'; dot.className = 'dot off'; }
+  else { $('upd').textContent = `Live · aktualisiert ${lastOk.toLocaleTimeString('de-CH')} Uhr`; dot.className = 'dot on'; }
+  $('info').hidden = !info; $('infotext').textContent = info;
+
+  // Teamauswahl
+  const s = $('team');
+  if (s.options.length === 1){
+    for (const gr of ['A','B']){ const og = document.createElement('optgroup'); og.label = 'Gruppe ' + gr; TEAMS[gr].forEach(t => og.append(new Option(t, t))); s.append(og); }
+    s.value = sel;
+  }
+
+  // Jetzt / Als Nächstes
+  const live = list.filter(g => g.live), open = list.filter(g => !g.done && !g.live), last = list.filter(g => g.done).sort((a,b) => toMin(b.time)-toMin(a.time) || b.nr-a.nr)[0];
+  let h = '';
+  if (live.length) h += `<div class="card"><p class="lbl">Läuft gerade</p><div class="list">${live.map(row).join('')}</div></div>`;
+  else if (open[0]) h += `<div class="card"><p class="lbl">${toMin(open[0].time) <= nowMin() ? 'Jetzt' : 'Als Nächstes'} · ${esc(open[0].time)} Uhr</p><div class="list">${row(open[0])}</div></div>`;
+  if (last) h += `<div class="card"><p class="lbl">Letztes Resultat</p><div class="list">${row(last)}</div></div>`;
+  if (!open.length && !live.length){
+    const f = result(byKind.F);
+    if (f) h = `<div class="card"><p class="lbl">Turniersieger</p><h2>${esc(f.w)}</h2></div>` + h;
+  }
+  $('now').innerHTML = h;
+
+  // Meine Mannschaft
+  if (sel){
+    const mg = list.filter(g => g.t1 === sel || g.t2 === sel), gr = TEAMS.A.includes(sel) ? 'A' : 'B';
+    const rr = T[gr].rows.find(r => r.t === sel), nx = mg.find(g => !g.done);
+    $('mine').innerHTML = `<div class="card"><p class="lbl">Meine Mannschaft · Gruppe ${gr}</p><h2>${esc(sel)}</h2>
+      <p style="margin:0 0 10px">${rr ? `${rr.rank}. Rang · ${rr.p} Punkte · Tore ${rr.gf}:${rr.ga}` : ''}${nx ? ` · nächstes Spiel <strong>${esc(nx.time)} Uhr</strong>` : ''}</p>
+      <div class="list">${mg.map(row).join('')}</div></div>`;
+  } else $('mine').innerHTML = '';
+
+  // Spielplan
+  const grp = list.filter(g => g.kind === 'group'), fin = list.filter(g => g.kind !== 'group');
+  $('v-spielplan').innerHTML = `<h2>Gruppenspiele</h2><div class="list">${grp.map(row).join('')}</div><h2>Finalrunde</h2><div class="list">${fin.map(row).join('')}</div>`;
+
+  // Tabellen
+  $('v-tabellen').innerHTML = tableHtml('A') + tableHtml('B');
+
+  // Finalrunde
+  const ranks = (() => { const f = result(byKind.F), p = result(byKind.P3); return [f?.w, f?.l, p?.w, p?.l]; })();
+  $('v-finalrunde').innerHTML = `<h2>Finalrunde</h2><div class="list">${fin.map(row).join('')}</div>
+    <p class="note">Die Halbfinal-Teams erscheinen, sobald die Gruppe fertig gespielt und der Rang eindeutig ist.</p>
+    <h2>Schlussrangliste</h2><ol class="rank list">${ranks.map((t,i) => `<li><b>${i+1}.</b><span class="${t?'':'ph'}">${t ? esc(t) : 'noch offen'}</span></li>`).join('')}</ol>`;
+  view();
+}
+function view(){
+  const v = ['spielplan','tabellen','finalrunde'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'spielplan';
+  document.querySelectorAll('.view').forEach(e => e.classList.toggle('hide', e.id !== 'v-' + v));
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+}
+$('team').addEventListener('change', e => { sel = e.target.value; try { localStorage.setItem('team', sel); } catch(err) {} render(); });
+addEventListener('hashchange', view);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+render();
+load();
+setInterval(() => { if (!document.hidden) load(); else render(); }, POLL_MS);
+}
+</script>
+</body>
+</html>
