@@ -3,9 +3,9 @@
 // ===== Einstellungen =====
 const CONFIG = {
   // ID des Google Sheets: docs.google.com/spreadsheets/d/<ID>/edit
-  sheetId: '',
+  sheetId: '12ljSbc0yv0OGamfkUids4UPOPIu8uS3WO3DAsS7Lzjw',
   // Adresse der Apps-Script-Web-App (endet auf /exec), zum Eintragen
-  scriptUrl: '',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbxGj24t3Lqe1fAZeges7jWTNfVKLvJ4Xfxptxw8IoyfPg6kyFKpKHSt3-rfAC8X4KgoQw/exec',
   poll: 20000,
 };
 // Ohne Sheet läuft alles im Demo-Modus: Eingaben bleiben nur in diesem Browser.
